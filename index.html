@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111">
+  <title>Men&#250; | Heladería del Caribe</title>
+  <link rel="preload" href="assets/1.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <meta name="description" content="Men&#250; digital optimizado para m&#243;viles.">
+    <link rel="icon" href="./ico.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand">Men&#250; Digital</div>
+        <button class="nav-toggle" type="button" aria-label="Abrir men&#250; de secciones" aria-expanded="false" aria-controls="menu-nav">
+          <span class="nav-toggle__icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="nav-toggle__text">Secciones</span>
+        </button>
+        <nav id="menu-nav" class="nav" aria-label="P&#225;ginas del men&#250;">
+          <a href="#p1" class="active">Portada</a>
+          <a href="#p2">P&#225;gina 2</a>
+          <a href="#p3">P&#225;gina 3</a>
+          <a href="#p4">P&#225;gina 4</a>
+          <a href="#p5">P&#225;gina 5</a>
+          <a href="#p6">P&#225;gina 6</a>
+          <a href="#p7">P&#225;gina 7</a>
+          <a href="#p8">P&#225;gina 8</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <!-- Section 1 -->
+    <section id="p1" class="section" aria-label="Portada">
+      <article class="card">
+        <div class="img-wrap">
+          <img src="assets/1.svg" alt="Men&#250; - Portada" loading="eager" fetchpriority="high">
+        </div>
+        <div class="cap"><span>Portada</span><span class="badge">Heladería y Batidos del Caribe</span></div>
+      </article>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="p2" class="section" aria-label="P&#225;gina 2">
+      <article class="card">
+        <div class="img-wrap">
+          <img src="assets/2.svg" alt="Men&#250; - P&#225;gina 2" loading="lazy">
+        </div>
+        <div class="cap"><span>P&#225;gina 2</span><span class="badge">MILKSHAKE</span></div>
+      </article>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="p3" class="section" aria-label="P&#225;gina 3">
+      <article class="card">
+        <div class="img-wrap">
+          <img src="assets/3.svg" alt="Men&#250; - P&#225;gina 3" loading="lazy">
+        </div>
+        <div class="cap"><span>P&#225;gina 3</span><span class="badge">BATIDOS</span></div>
+      </article>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="p4" class="section" aria-label="P&#225;gina 4">
+      <article class="card">
+        <div class="img-wrap">
+          <img src="assets/4.svg" alt="Men&#250; - P&#225;gina 4" loading="lazy">
+        </div>
+        <div class="cap"><span>P&#225;gina 4</span><span class="badge">BATIDOS</span></div>
+      </article>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="p5" class="section" aria-label="P&#225;gina 5">
+      <article class="card">
+        <div class="img-wrap">
+          <img src="assets/5.svg" alt="Men&#250; - P&#225;gina 5" loading="lazy">
+        </div>
+        <div class="cap"><span>P&#225;gina 5</span><span class="badge">CONOS - HELALDOZAS</span></div>
+      </article>
+    </section>
+
+    <!-- Section 6 -->
+    <section id="p6" class="section" aria-label="P&#225;gina 6">
+      <article class="card">
+        <div class="img-wrap">
+          <img src="assets/6.svg" alt="Men&#250; - P&#225;gina 6" loading="lazy">
+        </div>
+        <div class="cap"><span>P&#225;gina 6</span><span class="badge">CREPAS - FRESAS CON CREMA</span></div>
+      </article>
+    </section>
+
+    <!-- Section 7 -->
+    <section id="p7" class="section" aria-label="P&#225;gina 7">
+      <article class="card">
+        <div class="img-wrap">
+          <img src="assets/7.svg" alt="Men&#250; - P&#225;gina 7" loading="lazy">
+        </div>
+        <div class="cap"><span>P&#225;gina 7</span><span class="badge">SVG</span></div>
+      </article>
+    </section>
+
+    <!-- Section 8 -->
+    <section id="p8" class="section" aria-label="P&#225;gina 8">
+      <article class="card">
+        <div class="img-wrap">
+          <img src="assets/8.svg" alt="Men&#250; - P&#225;gina 8" loading="lazy">
+        </div>
+        <div class="cap"><span>P&#225;gina 8</span><span class="badge">SVG</span></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    &copy; 2025 <strong>Men&#250;</strong> digital
+  </footer>
+
+  <script>
+  // Marca activo en nav segun el hash y activa animaciones de entrada
+  function setActive() {
+    const links = document.querySelectorAll('.nav a');
+    links.forEach((link) => link.classList.remove('active'));
+    const hash = location.hash || '#p1';
+    const current = document.querySelector('.nav a[href="' + hash + '"]');
+    if (current) current.classList.add('active');
+    const target = document.querySelector(hash);
+    if (target) target.classList.add('is-visible');
+    return hash;
+  }
+
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        reveal.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25, rootMargin: '0px 0px -10%' });
+
+  function setupReveal() {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach((section) => {
+      if (section.classList.contains('is-visible')) {
+        reveal.unobserve(section);
+        return;
+      }
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.85) {
+        section.classList.add('is-visible');
+        reveal.unobserve(section);
+      } else {
+        reveal.observe(section);
+      }
+    });
+  }
+
+  function closeMobileNav() {
+    const nav = document.getElementById('menu-nav');
+    const toggle = document.querySelector('.nav-toggle');
+    if (!nav || !toggle) return;
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.classList.remove('is-open');
+  }
+
+  window.addEventListener('hashchange', () => {
+    setActive();
+    setupReveal();
+    closeMobileNav();
+  }, false);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setActive();
+    setupReveal();
+
+    const nav = document.getElementById('menu-nav');
+    const toggle = document.querySelector('.nav-toggle');
+
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        toggle.classList.toggle('is-open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      nav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.matchMedia('(max-width: 960px)').matches) {
+            closeMobileNav();
+          }
+        });
+      });
+
+      window.matchMedia('(max-width: 960px)').addEventListener('change', (evt) => {
+        if (!evt.matches) {
+          nav.classList.remove('is-open');
+          toggle.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  }, false);
+  </script>
+</body>
+</html>
